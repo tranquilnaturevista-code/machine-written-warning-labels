@@ -79,6 +79,18 @@ def main():
     out_path = os.path.join(out_dir, "entry.txt")
     with open(out_path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
+    # Read it back and check the bytes on disk are exactly the validated
+    # line: a silent short write or newline translation would otherwise
+    # hand the grader a different entry than the one checked above.
+    with open(out_path, "r", encoding="utf-8", newline="") as fh:
+        written = fh.read()
+    if written != text:
+        print(
+            "gate failure: entry.txt on disk does not match the "
+            "validated entry",
+            file=sys.stderr,
+        )
+        sys.exit(1)
     print(f"wrote {len(text)} characters to {out_path}")
 
 
